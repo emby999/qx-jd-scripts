@@ -1,0 +1,24 @@
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check upstream latest commit
+        run: |
+          curl -s https://api.github.com/repos/xiaotaiye88/qx-jd-scripts/commits/master | head -c 600
+          echo
+      - name: Merge upstream into fork
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          code=$(curl -s -o /tmp/resp.json -w '%{http_code}' -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/emby999/qx-jd-scripts/merge-upstream -d '{"branch":"master"}')
+          echo "HTTP $code"
+          cat /tmp/resp.json
+          echo
+          if [ "$code" = "200" ]; then echo "SYNCED: upstream updates merged"; elif [ "$code" = "204" ]; then echo "UP-TO-DATE: no new upstream commits"; else echo "SYNC FAILED"; exit 1; fi
