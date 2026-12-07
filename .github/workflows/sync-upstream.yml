@@ -1,5 +1,8 @@
 name: Sync upstream
 
+permissions:
+  contents: write
+
 on:
   schedule:
     - cron: '0 20 * * *'
