@@ -15,10 +15,10 @@
 
 ```text
 [task_local]
-20 10 * * * https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/jdjr_coinquest.qx.js, tag=京东金融赚京豆, img-url=https://raw.githubusercontent.com/58xinian/icon/master/jd_bean_home.png, enabled=true
+20 10 * * * https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/scripts/jdjr_coinquest.qx.js, tag=京东金融赚京豆, img-url=https://raw.githubusercontent.com/58xinian/icon/master/jd_bean_home.png, enabled=true
 
 [rewrite_local]
-^https?://ms\.jr\.jd\.com/gw2/generic/legogw/h5/m/getPageInfoSafetyTranslate\?pageType=11189 url script-request-body https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/jdjr_coinquest.qx.js
+^https?://ms\.jr\.jd\.com/gw2/generic/legogw/h5/m/getPageInfoSafetyTranslate\?pageType=11189 url script-request-body https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/scripts/jdjr_coinquest.qx.js
 ```
 
 MITM 需要包含 `ms.jr.jd.com`。

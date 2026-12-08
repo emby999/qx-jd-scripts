@@ -29,10 +29,10 @@
  *
  * 使用方法：
  *   [task_local]
- *   30 9 * * * https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/zeekr_checkin.qx.js, tag=极氪签到, img-url=https://raw.githubusercontent.com/Sliverkiss/QuantumultX/main/icon/zeekr.png, enabled=true
+ *   30 9 * * * https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/scripts/zeekr_checkin.qx.js, tag=极氪签到, img-url=https://raw.githubusercontent.com/Sliverkiss/QuantumultX/main/icon/zeekr.png, enabled=true
  *
  *   [rewrite_local]
- *   ^https?:\/\/api-gw-toc\.zeekrlife\.com\/ url script-request-header https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/zeekr_checkin.qx.js
+ *   ^https?:\/\/api-gw-toc\.zeekrlife\.com\/ url script-request-header https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/scripts/zeekr_checkin.qx.js
  *   (抓取 Token 用，任何 api-gw-toc.zeekrlife.com 请求都会触发，抓到后可注释)
  *
  * Token 获取方法：

@@ -11,10 +11,10 @@
  *
  * 使用方法：
  *   [task_local]
- *   30 9 * * * https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/smzdm_checkin.qx.js, tag=什么值得买签到, img-url=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/smzdm.png, enabled=true
+ *   30 9 * * * https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/scripts/smzdm_checkin.qx.js, tag=什么值得买签到, img-url=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/smzdm.png, enabled=true
  *
  *   [rewrite_local]
- *   ^https?:\/\/user-api\.smzdm\.com\/ url script-request-header https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/smzdm_checkin.qx.js
+ *   ^https?:\/\/user-api\.smzdm\.com\/ url script-request-header https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/scripts/smzdm_checkin.qx.js
  *   (抓取 Cookie 用，任何 user-api.smzdm.com 请求都会触发，抓到后可注释)
  *
  * Cookie 获取方法：

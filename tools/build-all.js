@@ -12,7 +12,7 @@ const ROOT = path.resolve(__dirname, '..');
 const CACHE = path.join(ROOT, '.upstream');
 const OUT = path.join(ROOT, 'scripts');
 const NOW = new Date().toISOString().replace('T', ' ').slice(0, 19);
-const REPO = 'https://github.com/xiaotaiye88/qx-jd-scripts';
+const REPO = 'https://github.com/emby999/qx-jd-scripts';
 
 const FULL = process.argv.includes('--full');
 // 脚本 URL 版本参数: QX 会缓存任务脚本文件, URL 变化才能强制重新下载
@@ -307,23 +307,23 @@ function generateConf(scripts) {
   const EXTRA_REWRITES = [
     '# 京东金融赚京豆：抓取 Cookie + 任务列表请求参数（含风控签名），用于 jdjr_coinquest.qx.js',
     '# ⚠️ script-request-body 才有请求体，script-request-header 抓不到 body',
-    '^https?://ms\\.jr\\.jd\\.com/gw2/generic/legogw/h5/m/getPageInfoSafetyTranslate\\?pageType=11189 url script-request-body https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/jdjr_coinquest.qx.js',
+    '^https?://ms\\.jr\\.jd\\.com/gw2/generic/legogw/h5/m/getPageInfoSafetyTranslate\\?pageType=11189 url script-request-body https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/scripts/jdjr_coinquest.qx.js',
   ];
   const lines = [
     '# 京东脚本全家桶 (Quantumult X 资源订阅)',
-    '# 订阅: https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/jd_scripts.conf',
+    '# 订阅: https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/jd_scripts.conf',
     '',
     '[rewrite_local]',
     '# 抓 pt_key+pt_pin+wskey + 完整设备指纹（UA 含 ep / uuid / x-api-eid-token / wg-sdk-token / d_brand / d_model / osVersion / build / clientVersion / area / lng / lat），推 ntfy 给 235 青龙喂 JDOOOK',
     '# ⚠️ 必须 script-request-body：uuid/eid/机型在请求体里，script-request-header 抓不到 body',
-    '^https?://(api\\.m\\.jd\\.com|sh\\.jd\\.com)/ url script-request-body https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/qx_jd_all.js?v=' + SCRIPT_VER,
+    '^https?://(api\\.m\\.jd\\.com|sh\\.jd\\.com)/ url script-request-body https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/qx_jd_all.js?v=' + SCRIPT_VER,
     ...EXTRA_REWRITES,
     '',
     '[task_local]',
   ];
 
   for (const s of scripts) {
-    const url = `https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/${s.file}?v=${SCRIPT_VER}`;
+    const url = `https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/scripts/${s.file}?v=${SCRIPT_VER}`;
     const escName = s.name.replace(/,/g, '，');
     lines.push(`# ${escName}`);
     lines.push(`${s.cron} ${url}, tag=${escName}, img-url=${s.icon}, enabled=true`);
@@ -348,15 +348,15 @@ function generateConf(scripts) {
 
 function generateTasks(scripts) {
   const tasks = scripts.map(s => {
-    const url = `https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/${s.file}?v=${SCRIPT_VER}`;
+    const url = `https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/scripts/${s.file}?v=${SCRIPT_VER}`;
     const tag = s.name.replace(/,/g, '，');
     return `${s.cron} ${url}, tag=${tag}, img-url=${s.icon}, enabled=true`;
   });
 
   const json = {
     name: '京东脚本 - QX Task Gallery',
-    description: '京东全家桶：54 个自动化脚本（签到/农场/牧场/种豆/抽奖/价保/话费等），上游 @6dylan6/jdpro，由 @xiaotaiye88 移植打包',
-    raw: 'https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/tasks/qx-jd-tasks.json',
+    description: '京东全家桶：54 个自动化脚本（签到/农场/牧场/种豆/抽奖/价保/话费等）',
+    raw: 'https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/tasks/qx-jd-tasks.json',
     task: tasks,
   };
 
@@ -384,7 +384,7 @@ function generateBoxJs(scripts) {
     desc: `${s.desc}（${s.file}）\ncron: ${s.cron}`,
     icon: s.icon,
     repo: REPO,
-    script: `https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/${s.file}?v=${SCRIPT_VER}`,
+    script: `https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/scripts/${s.file}?v=${SCRIPT_VER}`,
     keys: ['CookiesJD', 'CookieJD', 'CookieJD2', 'JD_ENV_JSON', 'JD_NTFY_TOPIC'],
     settings,
   }));
@@ -392,7 +392,7 @@ function generateBoxJs(scripts) {
   const boxjs = {
     id: 'qxJdScripts',
     name: '京东脚本',
-    author: '@xiaotaiye88',
+    author: '@emby999',
     icon: 'https://raw.githubusercontent.com/Orz-3/mini/master/Color/jd.png',
     repo: REPO,
     apps,

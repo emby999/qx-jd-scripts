@@ -2,7 +2,7 @@
  * 权益中心签到 (jd_qy_sign.js) — QX 打包版
  * 上游: https://github.com/6dylan6/jdpro
  * 构建: 2026-11-26 07:04:13 由 tools/build-all.js 自动生成
- * 仓库: https://github.com/xiaotaiye88/qx-jd-scripts
+ * 仓库: https://github.com/emby999/qx-jd-scripts
  *
  * cron: 21 10 * * *
  */

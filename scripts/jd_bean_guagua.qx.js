@@ -1,5 +1,4 @@
 /**
- * 京东刮卡领豆 (jd_bean_guagua) — 京豆频道每日任务自动化
  *
  * 覆盖活动页: https://pro.m.jd.com/mall/active/4E1fFrgX1eGtWTc5KBNFzXMrh6xn/index.html
  *   1. 逛热门好物: 浏览 6s ×(最多5次/天)，每次 +1 京豆 +1 刮卡次数
@@ -19,7 +18,7 @@
  *   - x-api-eid-token 可用 BoxJs 键 JD_EID_TOKEN 覆盖（默认用抓包内置值）
  *
  * [task_local]
- * 37 9,15 * * * https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/jd_bean_guagua.qx.js, tag=京东刮卡领豆, img-url=https://raw.githubusercontent.com/58xinian/icon/master/jd_bean_home.png, enabled=true
+ * 37 9,15 * * * https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/scripts/jd_bean_guagua.qx.js, tag=京东刮卡领豆, img-url=https://raw.githubusercontent.com/58xinian/icon/master/jd_bean_home.png, enabled=true
  */
 
 // ==================== 环境判断 ====================

@@ -1,7 +1,7 @@
 {
   "name": "Paperclip 签到合集",
   "description": "Paperclip 全部在用签到脚本的定时签到(微博/腾讯视频/米游社/QQ音乐/WPS/国网/百度网盘/泡泡玛特/海底捞等)，来源 @MaYIHEI/paperclip",
-  "raw": "https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/paperclip_tasks.json",
+  "raw": "https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/paperclip_tasks.json",
   "task": [
     "30 11 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js, tag=签到汇总, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/paperclip-checkin.png, enabled=true",
     "0 8 * * * https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/weibotalk/weibotalk.js, tag=微博超话签到, img-url=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/weibo.png, enabled=true",

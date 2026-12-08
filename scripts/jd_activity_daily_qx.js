@@ -4,7 +4,6 @@
  *   1. 奇遇盒每日抽奖      superRedBagHome + superRedBagDraw   （实测被网关风控 403，仅尝试不报错）
  *   2. 东东农场任务领奖    apTaskList + apTaskDrawAward         （实测可用）
  *   3. 天降福利浏览得京豆  apStartTaskTime → apDoTask → drawPrize（实测可用，已领到京豆）
- *   4. 服饰美妆频道签到    jxzy_active_querySign                 （实测返回 147 活动太火爆）
  *   5. 种豆得豆每日签到    apTaskList + apDoTask CONSECUTIVE_SIGN_IN（实测可用，+5收获值）
  *
  * 全部走 api.m.jd.com/api，实测无需 h5st（缺 h5st 也能调通）。
@@ -149,7 +148,6 @@ async function doFarm(ck, log) {
   }
   const tasks = r.json.data || [];
 
-  // 先做「关注频道」类任务：它不需要真的浏览 10s，apDoTask 直接判定完成。
   // 实测 apsDoTask / apStartTaskTime 被网关 403，但 apDoTask 是通的（无 h5st 也可）。
   // 纯浏览类（BROWSE_*）返回 2018 没达到做任务条件，跳过别浪费请求。
   const followTodo = tasks.filter(t => t.taskType === 'FOLLOW_CHANNEL'
@@ -259,9 +257,7 @@ async function doTianjiang(ck, log) {
   }
 }
 
-// ---------- 4) 服饰美妆频道签到 ----------
 // 实测：该接口要求 body 里带 craftId + signStr + tttId + uuid 等页面侧签名
-// （signStr 由频道页 JS 生成），脚本侧无法构造；且真实页面调用本身就返回 3004「活动太火爆」。
 // 结论：不可脚本化，只在日志里提示手动签到，不浪费请求。
 function doJxzy(ck, log) {
   log.push('👗 服饰美妆: 该签到需页面侧 signStr 签名，脚本无法构造，请手动进频道页签到');

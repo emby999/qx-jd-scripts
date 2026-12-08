@@ -81,7 +81,7 @@ function main() {
  * 积分换话费 (jd_dwapp) — Quantumult X 打包版
  * 上游: https://github.com/6dylan6/jdpro (jd_dwapp.js, 青龙版)
  * 构建: ${now} 由 tools/build.js 自动生成，请勿手工编辑
- * 仓库: https://github.com/xiaotaiye88/qx-jd-scripts
+ * 仓库: https://github.com/emby999/qx-jd-scripts
  *
  * cron: 38 2,15 * * *
  * BoxJs: 需配置 CookieJD（或 CookieJD2.../CookiesJD）

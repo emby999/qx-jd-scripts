@@ -10,10 +10,10 @@
  *
  * 使用方法：
  *   [task_local]
- *   30 9 * * * https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/jdjr_coinquest.qx.js, tag=京东金融赚京豆, img-url=https://raw.githubusercontent.com/58xinian/icon/master/jd_bean_home.png, enabled=true
+ *   30 9 * * * https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/scripts/jdjr_coinquest.qx.js, tag=京东金融赚京豆, img-url=https://raw.githubusercontent.com/58xinian/icon/master/jd_bean_home.png, enabled=true
  *
  *   [rewrite_local]
- *   ^https?://ms\.jr\.jd\.com/gw2/generic/legogw/h5/m/getPageInfoSafetyTranslate\?pageType=11189 url script-request-body https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/jdjr_coinquest.qx.js
+ *   ^https?://ms\.jr\.jd\.com/gw2/generic/legogw/h5/m/getPageInfoSafetyTranslate\?pageType=11189 url script-request-body https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/scripts/jdjr_coinquest.qx.js
  *   (抓取 Cookie + 请求参数用。打开京东金融 App → 我的 → 京豆 → 做任务赚京豆，
  *    页面发任务列表请求时抓到，通知提示「已抓取参数」，抓到后可注释此规则。
  *    ⚠️ 必须用 script-request-body 类型：script-request-header 读不到请求体)

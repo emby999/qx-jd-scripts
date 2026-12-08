@@ -1,6 +1,6 @@
 /**
  * JD Cookie 抓取 (Quantumult X rewrite)
- * 订阅: https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/jd_scripts.conf
+ * 订阅: https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/jd_scripts.conf
  *
  * 使用 script-response-body 以获得完整 API 权限（$notify / $prefs / $task.fetch）
  * 参考 NobyDa Ctrip 脚本的 QX API 用法

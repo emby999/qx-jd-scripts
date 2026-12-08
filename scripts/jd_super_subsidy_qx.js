@@ -1,10 +1,7 @@
 /*
- * 国补×超补 频道任务（Quantumult X 原生版）
- * 活动页: pro.m.jd.com/mall/active/DvFPmKRas9GYjDPZjT9NT14BAv6 (百补频道-推荐页)
  *
  * 功能（2026-11 抓包逆向, HAR 实录验证）:
  *   1. billion_sign_info  每日签到（+1 京豆 + 家电国补券）
- *   2. common_task_list   拉取 19 个频道任务
  *   3. common_do_task     自动做「浏览类」任务:
  *      - 等待类(waitDuration>0): actionType 1(开始,带素材itemId+jumpUrl) → 等 wait+3 秒 → actionType 0(领奖)
  *      - 即时类(waitDuration=0): 直接 actionType 0(doReceiveRewards 1)

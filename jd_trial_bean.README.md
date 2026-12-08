@@ -1,6 +1,5 @@
 # 京东试用领京豆（1分购）
 
-`scripts/jd_trial_bean.qx.js` — 全自动领取京东 App「1分购 / 试用」频道活动页里的"领京豆"任务。
 
 - 活动页：`https://pro.m.jd.com/mall/active/G7sQ92vWSBsTHzk4e953qUGWQJ4/index.html`（京东 App 搜索「1分购」进入）
 - cron：每天 9:17 / 16:17 各跑一次（任务刷新时间不固定，多跑两次兜底）

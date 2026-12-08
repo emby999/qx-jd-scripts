@@ -2,7 +2,7 @@
  * JDSignValidator (JDSignValidator.js) — QX 打包版
  * 上游: https://github.com/6dylan6/jdpro
  * 构建: 2026-09-11 03:36:30 由 tools/build-all.js 自动生成
- * 仓库: https://github.com/xiaotaiye88/qx-jd-scripts
+ * 仓库: https://github.com/emby999/qx-jd-scripts
  *
  * cron: 30 7 * * *
  */

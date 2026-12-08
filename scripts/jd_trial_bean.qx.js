@@ -1,8 +1,6 @@
 /**
- * 京东试用频道领京豆 (jd_trial_bean) — 京东「1分购 / 试用」活动页任务全自动领取
  *
  * 覆盖活动页: https://pro.m.jd.com/mall/active/G7sQ92vWSBsTHzk4e953qUGWQJ4/index.html
- *   （京东App 搜索「1分购」进入的试用频道页，页内"领京豆"任务，每个 5~15 京豆）
  *
  * 原理（2026-10-08~09 抓包+逆向实测）:
  *   1. 领取接口 common_do_task 服务端强校验 h5st 5.3 签名（H5 lite SDK）。
@@ -28,7 +26,7 @@
  *   JD_NTFY_TOPIC       ntfy 外推主题，留空仅本地通知
  *
  * [task_local]
- * 17 9,16 * * * https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/jd_trial_bean.qx.js, tag=试用领京豆, img-url=https://raw.githubusercontent.com/58xinian/icon/master/jd_bean_home.png, enabled=true
+ * 17 9,16 * * * https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/scripts/jd_trial_bean.qx.js, tag=试用领京豆, img-url=https://raw.githubusercontent.com/58xinian/icon/master/jd_bean_home.png, enabled=true
  */
 
 // ==================== 环境判断 ====================

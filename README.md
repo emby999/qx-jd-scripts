@@ -10,7 +10,6 @@
 | 积分换话费 | task 定时任务 | 京东「首页-赚话费」自动签到做任务，移植自 [6dylan6/jdpro](https://github.com/6dylan6/jdpro) 的 `jd_dwapp.js`（青龙版），经打包管线转换为圈X 单文件脚本 |
 | 什么值得买签到 | rewrite + task | 打开什么值得买 App 自动抓取 Cookie 存 BoxJs，每天定时签到 + 领连续奖励 + 查会员信息。签名算法由抓包反推验证，见 [smzdm_checkin.README.md](smzdm_checkin.README.md) |
 | 极氪签到 | rewrite + task | 打开极氪 App 自动抓取 Token 存 BoxJs，每天定时签到 + 领任务奖励 + 收集能量球。签名算法由 H5 前端 JS 逆向验证（SHA1），见 [zeekr_checkin.README.md](zeekr_checkin.README.md) |
-| 京东试用领京豆 | task 定时任务 | 京东App「1分购/试用」频道页"领京豆"任务**全自动**领取（内嵌京东官方 h5st 5.3 lite SDK 逆向复刻签名，`qryH5BabelFloors` 查任务 + `common_do_task` 领取；Cookie 支持从青龙 JD_COOKIE 读取），见 [jd_trial_bean.README.md](jd_trial_bean.README.md) |
 | 北京移动签到+网龄 | rewrite + task | 打开移动 App 自动抓凭证，每天定时签到；网龄成长计划检测当月 1GB 流量包，未领可全自动领取（短信验证码走 ntfy 读取，AES+RSA 加密接口由抓包逆向复刻），见 [bj10086.README.md](bj10086.README.md) |
 
 ## 快速开始
@@ -20,12 +19,12 @@
 圈X → 风车 → **任务** → 右上角 `+` → 粘贴（添加为"任务订阅"，可整体一键开启/关闭）：
 
 ```
-https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/tasks/qx-jd-tasks.json
+https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/tasks/qx-jd-tasks.json
 ```
 
 > 或用资源订阅方式（含 Cookie 抓包重写，一次导入全套）：
 > ```
-> https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/jd_scripts.conf
+> https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/jd_scripts.conf
 > ```
 
 > 若 MITM 证书未配置过：圈X → 设置 → MITM → 生成证书 → 安装并信任证书。
@@ -35,7 +34,7 @@ https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/tasks/qx-jd-t
 圈X → BoxJs（或浏览器打开 boxjs.com / boxjs.net）→ 订阅 → 添加：
 
 ```
-https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/boxjs/qx-jd.boxjs.json
+https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/boxjs/qx-jd.boxjs.json
 ```
 
 ### 3. 获取 Cookie（二选一）
@@ -128,7 +127,7 @@ Mac 客户端走 PC 接口 (`www.ximalaya.com/mobile-playpage/track/v3/baseInfo`
 Quantumult X → 设置 → 配置文件 → 资源订阅 → 添加 rewrite 订阅：
 
 ```
-https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/ximalaya_mac.conf
+https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/ximalaya_mac.conf
 ```
 
 该配置包含全部 rewrite 规则 + MitM hostname，一次订阅即可。需确保 MitM 开启且已信任 QX 证书。
@@ -138,8 +137,8 @@ https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/ximalaya_mac.
 在 `default.conf` 的 `[rewrite_local]` 中添加：
 
 ```
-^https?:\/\/www\.ximalaya\.com\/mobile-playpage\/track\/v3\/baseInfo url script-response-body https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/ximalaya_mac.js
-^https?:\/\/pc\.ximalaya\.com\/simple-revision-for-pc\/play\/v1\/audio url script-response-body https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/ximalaya_mac.js
+^https?:\/\/www\.ximalaya\.com\/mobile-playpage\/track\/v3\/baseInfo url script-response-body https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/ximalaya_mac.js
+^https?:\/\/pc\.ximalaya\.com\/simple-revision-for-pc\/play\/v1\/audio url script-response-body https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/ximalaya_mac.js
 ```
 
 `[mitm]` hostname 需包含 `pc.ximalaya.com, www.ximalaya.com, *.ximalaya.com, *.xmcdn.com`。
@@ -157,15 +156,15 @@ https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/ximalaya_mac.
 
 1. 重写订阅（抓凭证必需）：
    ```
-   https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/bj10086.conf
+   https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/bj10086.conf
    ```
 2. 任务订阅（每天 9:00 签到 + 每 15 分钟凭证接力）：
    ```
-   https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/tasks/bj10086-tasks.json
+   https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/tasks/bj10086-tasks.json
    ```
 3. BoxJs 订阅（自动领取时读短信验证码，需要）：
    ```
-   https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/boxjs/bj10086.boxjs.json
+   https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/boxjs/bj10086.boxjs.json
    ```
    在「北京移动签到」里填入 ntfy 主题地址（需与手机短信转发目标主题一致）。⚠️ ntfy 主题名即读取密码，请用随机长主题名。
 4. 开着圈X打开中国移动 App 的签到页和网龄页各一次，激活凭证。

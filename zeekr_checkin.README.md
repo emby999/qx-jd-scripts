@@ -67,7 +67,7 @@ x_ca_sign = SHA1( [签名密钥, x_ca_nonce, x_ca_timestamp].sort().join('') )
 圈X → 设置 → 资源 → 引用，添加：
 
 ```
-https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/zeekr_scripts.conf
+https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/zeekr_scripts.conf
 ```
 
 该订阅自动包含：Token 抓取重写（`[rewrite_local]`）+ 每日签到任务（`[task_local]`）+ MITM（`[mitm]`）。
@@ -75,7 +75,7 @@ https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/zeekr_scripts
 同时建议添加 BoxJs 订阅（可选，用于查看/手动编辑 Token）：
 
 ```
-https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/boxjs/qx-jd.boxjs.json
+https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/boxjs/qx-jd.boxjs.json
 ```
 
 ## 手动配置（不想要资源订阅时）
@@ -87,20 +87,20 @@ https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/boxjs/qx-jd.b
 ```properties
 [rewrite_local]
 # 抓取 Token（收到「Token 已保存」通知后注释掉）
-^https?:\/\/api-gw-toc\.zeekrlife\.com\/ url script-request-header https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/zeekr_checkin.qx.js
+^https?:\/\/api-gw-toc\.zeekrlife\.com\/ url script-request-header https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/scripts/zeekr_checkin.qx.js
 ```
 
 等待通知提示「Token 已保存」后，**注释掉上面的抓取规则**（避免每次请求都重复抓取）。
 
 查看/复制 Token（两种方式任选）：
-1. BoxJs → 添加应用订阅 `https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/boxjs/qx-jd.boxjs.json` → 刷新 → 「极氪签到」应用 → 复制 `zeekr_tokens`
+1. BoxJs → 添加应用订阅 `https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/boxjs/qx-jd.boxjs.json` → 刷新 → 「极氪签到」应用 → 复制 `zeekr_tokens`
 2. 圈X → 风车 → 工具 → 日志 → 搜索 `[ZEEKR][TOKEN]` → 长按复制该行
 
 ### 2. 配置定时任务
 
 ```properties
 [task_local]
-30 9 * * * https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/zeekr_checkin.qx.js, tag=极氪签到, enabled=true
+30 9 * * * https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/scripts/zeekr_checkin.qx.js, tag=极氪签到, enabled=true
 ```
 
 > 每天 9:30 自动签到。

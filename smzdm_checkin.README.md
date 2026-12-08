@@ -29,7 +29,7 @@
 圈X → 设置 → 资源 → 引用，添加：
 
 ```
-https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/smzdm_scripts.conf
+https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/smzdm_scripts.conf
 ```
 
 该订阅自动包含：Cookie 抓取重写（`[rewrite_local]`）+ 每日签到任务（`[task_local]`）+ MITM（`[mitm]`）。
@@ -37,7 +37,7 @@ https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/smzdm_scripts
 同时建议添加 BoxJs 订阅（可选，用于查看/手动编辑 Cookie）：
 
 ```
-https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/boxjs/qx-jd.boxjs.json
+https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/boxjs/qx-jd.boxjs.json
 ```
 
 ## 手动配置（不想要资源订阅时）
@@ -49,7 +49,7 @@ https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/boxjs/qx-jd.b
 ```properties
 [rewrite_local]
 # 抓取 Cookie（收到「Cookie 已保存」通知后注释掉）
-^https?:\/\/user-api\.smzdm\.com\/ url script-request-header https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/smzdm_checkin.qx.js
+^https?:\/\/user-api\.smzdm\.com\/ url script-request-header https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/scripts/smzdm_checkin.qx.js
 ```
 
 等待通知提示「Cookie 已保存」后，**注释掉上面的抓取规则**（避免每次请求都重复抓取）。
@@ -58,7 +58,7 @@ https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/boxjs/qx-jd.b
 
 ```properties
 [task_local]
-30 9 * * * https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/scripts/smzdm_checkin.qx.js, tag=什么值得买签到, enabled=true
+30 9 * * * https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/scripts/smzdm_checkin.qx.js, tag=什么值得买签到, enabled=true
 ```
 
 > 每天 9:30 自动签到。
