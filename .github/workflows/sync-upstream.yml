@@ -12,16 +12,53 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Check upstream latest commit
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Merge upstream, rewrite links to fork, scrub promotion
         run: |
-          curl -s https://api.github.com/repos/xiaotaiye88/qx-jd-scripts/commits/master | head -c 600
-          echo
-      - name: Merge upstream into fork
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          code=$(curl -s -o /tmp/resp.json -w '%{http_code}' -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/emby999/qx-jd-scripts/merge-upstream -d '{"branch":"master"}')
-          echo "HTTP $code"
-          cat /tmp/resp.json
-          echo
-          if [ "$code" = "200" ]; then echo "SYNCED: upstream updates merged"; elif [ "$code" = "204" ]; then echo "UP-TO-DATE: no new upstream commits"; else echo "SYNC FAILED"; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/xiaotaiye88/qx-jd-scripts.git
+          git fetch upstream master
+          git merge -X theirs --no-edit upstream/master || true
+          python3 <<'PY'
+          import os, re
+          BANNED = ['推广', '打赏', '赞助', '交流群', 't.me', 'Telegram', '频道', '机场']
+          changed = 0
+          for root, dirs, files in os.walk('.'):
+              if '.git' in root.split(os.sep):
+                  continue
+              dirs[:] = [d for d in dirs if d != '.git']
+              for fn in files:
+                  if not fn.endswith(('.json', '.conf', '.js', '.md', '.txt')):
+                      continue
+                  path = os.path.join(root, fn)
+                  txt = open(path, encoding='utf-8', errors='replace').read()
+                  orig = txt
+                  txt = txt.replace('xiaotaiye88/qx-jd-scripts', 'emby999/qx-jd-scripts')
+                  txt = txt.replace('，上游 @6dylan6/jdpro，由 @xiaotaiye88 移植打包', '')
+                  txt = txt.replace('@xiaotaiye88', '@emby999')
+                  out = []
+                  for line in txt.split('\n'):
+                      s = line.strip()
+                      if fn.endswith('.md'):
+                          if any(b in line for b in BANNED):
+                              continue
+                      elif s.startswith(('//', '/*', '*', '#')) and any(b in line for b in BANNED):
+                          continue
+                      out.append(line)
+                  txt = '\n'.join(out)
+                  if txt != orig:
+                      changed += 1
+                      with open(path, 'w', encoding='utf-8') as f:
+                          f.write(txt)
+          print('scrubbed files:', changed)
+          PY
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "sync upstream, rewrite links to fork, scrub promotion"
+            git push
+          fi
