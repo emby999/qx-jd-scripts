@@ -11,6 +11,8 @@
 | 什么值得买签到 | rewrite + task | 打开什么值得买 App 自动抓取 Cookie 存 BoxJs，每天定时签到 + 领连续奖励 + 查会员信息。签名算法由抓包反推验证，见 [smzdm_checkin.README.md](smzdm_checkin.README.md) |
 | 极氪签到 | rewrite + task | 打开极氪 App 自动抓取 Token 存 BoxJs，每天定时签到 + 领任务奖励 + 收集能量球。签名算法由 H5 前端 JS 逆向验证（SHA1），见 [zeekr_checkin.README.md](zeekr_checkin.README.md) |
 | 北京移动签到+网龄 | rewrite + task | 打开移动 App 自动抓凭证，每天定时签到；网龄成长计划检测当月 1GB 流量包，未领可全自动领取（短信验证码走 ntfy 读取，AES+RSA 加密接口由抓包逆向复刻），见 [bj10086.README.md](bj10086.README.md) |
+| 中国联通签到+通通乡村 | rewrite + task | 打开联通 App 自动抓 Cookie 与 `onLine` 续期凭证，每天定时完成每日签到、月签礼、浏览任务及通通乡村（SSO 自动登录/签到/垃圾分类/任务/收球/充能收获），见 [unicom10010.README.md](unicom10010.README.md) |
+| 拼多多果园(自研) | rewrite + task | 微信小程序打开多多果园自动抓 Cookie 与 `anti-token`，每天三餐时段定时领水、滴水壶、领达标任务、好友偷水及自动浇水，见 [pdd_manor.README.md](pdd_manor.README.md) |
 
 ## 快速开始
 
