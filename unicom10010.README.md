@@ -24,7 +24,7 @@
 圈X → 风车 → **重写** → 订阅 `+`：
 
 ```
-https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/unicom10010.conf
+https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/unicom10010.conf
 ```
 
 > 需开启圈X MITM 并信任证书；`hostname` 已包含在 conf 内：`loginxx.10010.com, m.client.10010.com, activity.10010.com, act.10010.com`
@@ -34,7 +34,7 @@ https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/unicom10010.c
 圈X → 风车 → **任务** → 订阅 `+`：
 
 ```
-https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/tasks/unicom10010-tasks.json
+https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/tasks/unicom10010-tasks.json
 ```
 
 含一条每日定时任务：`联通签到与通通乡村`（默认每天 `08:15`，可在圈X中任意调整时间，也支持随时手动运行）。
@@ -44,7 +44,7 @@ https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/tasks/unicom1
 BoxJs → 订阅 → 添加：
 
 ```
-https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/boxjs/unicom10010.boxjs.json
+https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/boxjs/unicom10010.boxjs.json
 ```
 
 支持按需开启/关闭：

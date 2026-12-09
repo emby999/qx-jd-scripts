@@ -33,7 +33,7 @@
 圈X → 风车 → **重写** → 订阅 `+`：
 
 ```
-https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/pdd_manor.conf
+https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/pdd_manor.conf
 ```
 
 > 若你之前加过临时抓包用的 `pdd_capture.conf`，建议换成 `pdd_manor.conf`（或只保留这一条，避免重复重写）。
@@ -43,7 +43,7 @@ https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/pdd_manor.con
 圈X → 风车 → **任务** → 订阅 `+`：
 
 ```
-https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/tasks/pdd-tasks.json
+https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/tasks/pdd-tasks.json
 ```
 
 默认每天 `07:30`、`12:30`、`19:30` 各执行一次（正好对应早中晚三餐领水窗口）。
@@ -53,7 +53,7 @@ https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/tasks/pdd-tas
 BoxJs → 订阅 → 添加：
 
 ```
-https://raw.githubusercontent.com/xiaotaiye88/qx-jd-scripts/master/boxjs/pdd.boxjs.json
+https://raw.githubusercontent.com/emby999/qx-jd-scripts/master/boxjs/pdd.boxjs.json
 ```
 
 在「拼多多果园(自研)」里可自由设置每次浇水次数、单次水量（100g/10g）、最低保留水滴、偷水开关、任务开关。
