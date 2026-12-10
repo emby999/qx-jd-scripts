@@ -2,7 +2,6 @@ name: Sync upstream
 
 permissions:
   contents: write
-  workflows: write
 
 on:
   schedule:
@@ -22,7 +21,11 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote add upstream https://github.com/xiaotaiye88/qx-jd-scripts.git
           git fetch upstream master
-          git merge -X theirs --no-edit upstream/master || true
+          BEFORE=$(git rev-parse HEAD)
+          git merge -X theirs --no-commit --no-ff upstream/master || true
+          if git diff --name-only --diff-filter=U | grep -qv '^\.github/workflows/'; then echo "merge conflicts outside .github/workflows"; exit 1; fi
+          git rm -rf --ignore-unmatch .github/workflows >/dev/null 2>&1 || true
+          git checkout $BEFORE -- .github/workflows || true
           python3 <<'PY'
           import os, re
           BANNED = ['推广', '打赏', '赞助', '交流群', 't.me', 'Telegram', '频道', '机场']
